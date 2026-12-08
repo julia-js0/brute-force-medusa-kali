@@ -53,7 +53,7 @@ medusa -h 192.168.56.102 -U wordlists/users.txt -P wordlists/passwords.txt -M ft
 
 * **Resultado:** O Medusa identificou com sucesso credenciais válidas para acesso ao servidor FTP.
 * **Evidência:**
-  ![Evidência FTP](01-ftp-bruteforce.PNG)
+  ![Evidência FTP](images/01-formulário-web-(DVWA).PNG)
 
 ---
 
