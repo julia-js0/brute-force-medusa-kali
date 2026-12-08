@@ -67,7 +67,7 @@ medusa -h 192.168.56.102 -u admin -P wordlists/passwords.txt -M http -m DIR:/dvw
 
 * **Resultado:** Ao monitorar a ausência da string `"Login failed"` na resposta HTTP, a ferramenta isolou a senha correta do painel administrativo.
 * **Evidência:**
-  ![Evidência Web](02-formulário-web-(DVWA)-success.PNG)
+  ![Evidência Web](imagens/02-formulário-web-(DVWA)-success.PNG)
 
 ---
 
@@ -81,7 +81,7 @@ medusa -h 192.168.56.102 -U wordlists/users.txt -P wordlists/passwords.txt -M sm
 
 * **Resultado:** Comprometimento de conta local via enumeração de credenciais no serviço SMB.
 * **Evidência:**
-  ![Evidência SMB](password-spraying-em-SMB.PNG)
+  ![Evidência SMB](imagens/password-spraying-em-SMB.PNG)
 
 ---
 
