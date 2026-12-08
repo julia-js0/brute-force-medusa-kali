@@ -1,4 +1,3 @@
-# brute-force-medusa-kali
 
 # 🛡️ Simulação de Ataque de Força Bruta com Kali Linux e Medusa
 
@@ -27,11 +26,10 @@ Os testes foram conduzidos em uma rede virtualizada isolada (*Host-Only / NAT Ne
 
 ---
 
-## 🛠️ Ferramentas e Arquivos Utilizados
+## 🛠️ Ferramentas 
 
 * **Kali Linux:** Distribuição base para testes de segurança.
 * **Medusa:** Ferramenta modular e paralela de quebra de login em linha de comando.
-* **Wordlists (`/wordlists`):** Dicionários customizados de usuários (`users.txt`) e senhas (`passwords.txt`) utilizados durante a auditoria.
 
 ### Parâmetros Principais do Medusa
 * `-h`: Endereço IP ou hostname do alvo.
@@ -55,7 +53,7 @@ medusa -h 192.168.56.102 -U wordlists/users.txt -P wordlists/passwords.txt -M ft
 
 * **Resultado:** O Medusa identificou com sucesso credenciais válidas para acesso ao servidor FTP.
 * **Evidência:**
-  ![Evidência FTP](images/01-ftp-bruteforce.png)
+  ![Evidência FTP](01-ftp-bruteforce)
 
 ---
 
@@ -69,7 +67,7 @@ medusa -h 192.168.56.102 -u admin -P wordlists/passwords.txt -M http -m DIR:/dvw
 
 * **Resultado:** Ao monitorar a ausência da string `"Login failed"` na resposta HTTP, a ferramenta isolou a senha correta do painel administrativo.
 * **Evidência:**
-  ![Evidência Web](images/02-web-dvwa-bruteforce.png)
+  ![Evidência Web](02-formulário-web-(DVWA)-success)
 
 ---
 
@@ -83,7 +81,7 @@ medusa -h 192.168.56.102 -U wordlists/users.txt -P wordlists/passwords.txt -M sm
 
 * **Resultado:** Comprometimento de conta local via enumeração de credenciais no serviço SMB.
 * **Evidência:**
-  ![Evidência SMB](images/03-smb-bruteforce.png)
+  ![Evidência SMB](password-spraying-em-SMB)
 
 ---
 
@@ -93,7 +91,6 @@ Abaixo estão os riscos observados durante a simulação e as contramedidas reco
 
 | Vulnerabilidade | Impacto | Medida de Mitigação (Hardening) |
 | :--- | :--- | :--- |
-| **Ausência de Rate Limiting / Lockout** | Permite milhares de tentativas por minuto sem bloqueio de IP ou conta. | Implementar políticas de bloqueio temporário de conta (*Account Lockout*) e ferramentas como **Fail2Ban** para banir IPs suspeitos. |
 | **Política de Senhas Fracas** | Facilita a descoberta rápida via ataques de dicionário simples. | Exigir senhas complexas (mínimo 12+ caracteres, entropia alta) e bloquear senhas vazadas conhecidas. |
 | **Falta de Autenticação Multifator (MFA)** | A posse da senha garante acesso total imediato ao serviço. | Habilitar **MFA/2FA** em painéis web e acessos remotos críticos. |
 | **Exposição de Protocolos Inseguros** | O FTP envia senhas sem criptografia na rede (risco de *sniffing*). | Substituir FTP por **SFTP** ou **FTPS** e restringir o acesso SMB apenas a sub-redes internas confiáveis via firewall. |
@@ -102,4 +99,4 @@ Abaixo estão os riscos observados durante a simulação e as contramedidas reco
 
 ## 📚 Conclusão
 
-A prática demonstrou na prática como serviços mal configurados e credenciais previsíveis expõem a infraestrutura a comprometimentos automatizados. A combinação entre ferramentas ofensivas (Medusa) e análise defensiva reforça a importância da defesa em profundidade, monitoramento de logs de autenticação e gestão rigorosa de identidade.
+A prática demonstrou como serviços mal configurados e credenciais previsíveis expõem a infraestrutura a comprometimentos automatizados. A combinação entre ferramentas ofensivas (Medusa) e análise defensiva reforça a importância da defesa em profundidade, monitoramento de logs de autenticação e gestão rigorosa de identidade.
